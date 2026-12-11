@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25f282088c78fa059506c348d502c5bf, type: 3}
+  m_Name: SoundBank
+  m_EditorClassIdentifier:
+  menuMusic: {fileID: 8300000, guid: 241b51a65555cb144a83ac6727747b45, type: 3}
+  gameMusic: {fileID: 8300000, guid: 7258ed415cbf20c4f9e9667ea37afc57, type: 3}
+  waterLoop: {fileID: 8300000, guid: db81c082c1f03364cad211cc0a06cac5, type: 3}
+  fartLoop: {fileID: 8300000, guid: b59bdb3a90c0dcc46bb955f9dadde741, type: 3}
+  click: {fileID: 8300000, guid: d3a2118d6ebf17147839dd8df1155ac9, type: 3}
+  pop: {fileID: 8300000, guid: f7d90fb981fa35c458696ca0ff84768b, type: 3}
+  close: {fileID: 8300000, guid: c067932784324964596a9adcac3a4673, type: 3}
+  toggle: {fileID: 8300000, guid: f3fe82c02ec55cb499a3ad6eb79da6a8, type: 3}
+  coin: {fileID: 8300000, guid: 61b7436d0677161429a4ccc0891dda19, type: 3}
+  coinBurst: {fileID: 8300000, guid: e5562a2b80dafb94c9aecf39e19327e5, type: 3}
+  purchase: {fileID: 8300000, guid: 1b8dd14ee7d17bb42835258ba327c4df, type: 3}
+  error: {fileID: 8300000, guid: 649adfdddb4e85745931c4a9bb1ba383, type: 3}
+  reward: {fileID: 8300000, guid: 1b17b797004615b40ba11ce92663e8e2, type: 3}
+  whoosh: {fileID: 8300000, guid: b189eeeaa82a08a45bfafa3e4adfd3b5, type: 3}
+  stars:
+  - {fileID: 8300000, guid: 928294d6bb6670f42bd35429f569e82f, type: 3}
+  - {fileID: 8300000, guid: 92a093762e8602c42a95bfec7f11a4bf, type: 3}
+  - {fileID: 8300000, guid: f3641c45c2ad4f04da044f257cbd68aa, type: 3}
+  farts:
+  - {fileID: 8300000, guid: ef179f034d126ad4ab069669a049de5b, type: 3}
+  - {fileID: 8300000, guid: d907844c88cc4264ab3a928fbb855670, type: 3}
+  - {fileID: 8300000, guid: 5b5b858524ef47242b473c2301194631, type: 3}
+  - {fileID: 8300000, guid: c9c4539123c615746aacb157c1582fa6, type: 3}
+  - {fileID: 8300000, guid: 2d8a52d261e93e94cb9fcbf3aa586fa1, type: 3}
+  fartLong: {fileID: 8300000, guid: aca14af32a90551468e178af73915574, type: 3}
+  fartSqueak: {fileID: 8300000, guid: ffc9dd16247977d4f9f567cb0d8f254a, type: 3}
+  fartBig: {fileID: 8300000, guid: a4145c26e7b5ccd4b8f15967f65c1dff, type: 3}
+  countdown: {fileID: 8300000, guid: b3efc8d22d8b2f64b9dcbf7b378fd8da, type: 3}
+  go: {fileID: 8300000, guid: 58ce9f702be02b64e991bfd369fc22be, type: 3}
+  boost: {fileID: 8300000, guid: fdab8db54308a1e47ab414b93c2ee5f6, type: 3}
+  gasEmpty: {fileID: 8300000, guid: a0ca1f9bcffa7614592ddee8b1a60d72, type: 3}
+  gasRefill: {fileID: 8300000, guid: d75a62b6e0ba37344a175052d50d0db7, type: 3}
+  overheatWarn: {fileID: 8300000, guid: 9fce755ddff801645a5a4bd0d43f289c, type: 3}
+  overheat: {fileID: 8300000, guid: 6748eb7d1fe589c4e8f05dcf84df3a2a, type: 3}
+  splash: {fileID: 8300000, guid: 15277d9eb8678024086b39463195e22e, type: 3}
+  bump: {fileID: 8300000, guid: 0dba7c9846e23c74f904324b10419600, type: 3}
+  checkpoint: {fileID: 8300000, guid: 381153c26ce530e46a6672eb7e72081e, type: 3}
+  sink: {fileID: 8300000, guid: c5371fae3cca2f644b16aacaff2fcb7d, type: 3}
+  win: {fileID: 8300000, guid: b49f42f7990d257409e052500f3fc7eb, type: 3}
+  lose: {fileID: 8300000, guid: 7c05afa060662cc4ca661e030170a6ad, type: 3}

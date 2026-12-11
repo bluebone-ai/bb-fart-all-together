@@ -1,0 +1,11 @@
+*.csproj
+*.sln
+.DS_Store
+/Builds/
+/Library/
+/Logs/
+/MemoryCaptures/
+/Obj/
+/Temp/
+/UserSettings/
+mono_crash.*
