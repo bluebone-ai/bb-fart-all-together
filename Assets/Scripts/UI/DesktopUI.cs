@@ -16,6 +16,13 @@ namespace FartTogether.UI
             if (!module)
                 module = events.gameObject.AddComponent<StandaloneInputModule>();
             module.forceModuleActive = true;
+#if UNITY_WEBGL
+            // Upright phones get a rotated canvas from the web page; map touches back to landscape.
+            var rotated = events.GetComponent<Web.RotatedInput>();
+            if (!rotated)
+                rotated = events.gameObject.AddComponent<Web.RotatedInput>();
+            module.inputOverride = rotated;
+#endif
 
             foreach (Canvas canvas in Object.FindObjectsOfType<Canvas>())
             {

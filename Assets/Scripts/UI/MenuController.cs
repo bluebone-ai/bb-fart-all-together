@@ -28,7 +28,20 @@ namespace FartTogether.UI
                 RestoreBackgroundEffects(canvas.transform);
                 LoadingScreen.Prepare(canvas);
                 HomeExtras.Attach(this, canvas.transform);
+#if UNITY_WEBGL
+                // Inside the Wira app the player's nickname comes from the page (Wira login).
+                string wiraName = Web.WebPage.PlayerName;
+                if (!string.IsNullOrWhiteSpace(wiraName))
+                    LocalGame.PlayerName = wiraName;
+                // Browsers cannot open the LAN sockets the online mode uses; the web build is single-device.
+                Transform online = canvas.transform.Find("SafeArea/Panels/ModePanel/Card/Body/OnlineCard");
+                if (online)
+                    online.gameObject.SetActive(false);
+                CenterModeCard("AdventureCard", -255f);
+                CenterModeCard("RaceCard", 255f);
+#else
                 OnlineLobby.Attach(this, canvas.transform);
+#endif
             }
 
 

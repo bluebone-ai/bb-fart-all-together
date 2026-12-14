@@ -22,6 +22,56 @@ public static class LocalBuild
         Debug.Log($"Local macOS build complete ({report.summary.totalSize / 1048576f:F1} MB)");
     }
 
+    // WebGL build for the Wira web app: wasm, gzip with a JS decompression fallback, cached data and plain
+    // file names (the page loads Build/farttogether.*). Output folder: FART_WEBGL_DIR, default Builds/WebGL.
+    // Switch the active target with SwitchToWebGL in its own batch run before calling BuildWebGL.
+    public static void SwitchToWebGL()
+    {
+        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.WebGL)
+            EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.WebGL, BuildTarget.WebGL);
+        Debug.Log("Active build target: " + EditorUserBuildSettings.activeBuildTarget);
+    }
+
+    public static void SwitchToMac()
+    {
+        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.StandaloneOSX)
+            EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, BuildTarget.StandaloneOSX);
+        Debug.Log("Active build target: " + EditorUserBuildSettings.activeBuildTarget);
+    }
+
+    [MenuItem("Fart Squad/Build WebGL")]
+    public static void BuildWebGL()
+    {
+        Configure();
+        EnsureFxMaterials();
+        PlayerSettings.WebGL.linkerTarget = WebGLLinkerTarget.Wasm;
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+        PlayerSettings.WebGL.decompressionFallback = true;
+        PlayerSettings.WebGL.dataCaching = true;
+        PlayerSettings.WebGL.nameFilesAsHashes = false;
+        PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
+        PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.WebGL, ManagedStrippingLevel.Low);
+        PlayerSettings.SplashScreen.backgroundColor = new Color32(64, 170, 240, 255);
+        PlayerSettings.SplashScreen.animationMode = PlayerSettings.SplashScreen.AnimationMode.Static;
+        PlayerSettings.SplashScreen.unityLogoStyle = PlayerSettings.SplashScreen.UnityLogoStyle.LightOnDark;
+        // ASTC makes this editor crash while loading the scenes for the build; keep the default format.
+        EditorUserBuildSettings.webGLBuildSubtarget = WebGLTextureSubtarget.Generic;
+
+        string output = System.Environment.GetEnvironmentVariable("FART_WEBGL_DIR");
+        output = Path.GetFullPath(string.IsNullOrWhiteSpace(output) ? "Builds/WebGL" : output);
+        Directory.CreateDirectory(Path.GetDirectoryName(output));
+        BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+        {
+            scenes = new[] { Menu, Gameplay },
+            locationPathName = output,
+            target = BuildTarget.WebGL,
+            options = BuildOptions.None,
+        });
+        if (report.summary.result != BuildResult.Succeeded)
+            throw new BuildFailedException(report.summary.result.ToString());
+        Debug.Log($"WebGL build complete ({report.summary.totalSize / 1048576f:F1} MB) -> {output}");
+    }
+
     // Particle materials for ParticleFx (colours from the original M_Puff / M_Foam / M_Droplet / M_Confetti).
     // They sit in Resources so the particle shader ships with the build.
     [MenuItem("Fart Squad/Create Particle Materials")]
